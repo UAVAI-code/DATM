@@ -1,4 +1,4 @@
-"""Numerical reference profiles used by the frozen NCTM scoring rule."""
+"""Numerical reference profiles used by the frozen DATM scoring rule."""
 
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
-"""Run the NCTM core on numerical image evidence and export an offline report."""
+"""Run the DATM core on numerical image evidence and export an offline report."""
 
 import argparse
 import csv
 from pathlib import Path
 
-from nctm_core import NCTMScorer, __version__
-from nctm_core.report import write_reports
+from datm_core import DATMScorer, __version__
+from datm_core.report import write_reports
 
 HERE = Path(__file__).resolve().parent
 
@@ -16,11 +16,11 @@ def main():
     parser.add_argument("--profile", type=Path, default=HERE / "examples/reference_profile.json", help="Reference summary JSON")
     parser.add_argument("--output", type=Path, default=Path("output"), help="Result directory (default: ./output)")
     parser.add_argument("--compare-pair", action="store_true", help="Print the effect of the paired constraint")
-    parser.add_argument("--version", action="version", version=f"NCTM {__version__}")
+    parser.add_argument("--version", action="version", version=f"DATM {__version__}")
     args = parser.parse_args()
     with args.input.open(newline="", encoding="utf-8-sig") as stream:
         records = list(csv.DictReader(stream))
-    scores = NCTMScorer.from_file(args.profile).score_rows(records)
+    scores = DATMScorer.from_file(args.profile).score_rows(records)
     output = args.output.expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
     columns = ("case_id", "dataset", "image_id", "label") + tuple(scores[0])
@@ -32,7 +32,7 @@ def main():
             metadata["case_id"] = metadata["case_id"] or f"row_{i + 1}"
             writer.writerow({**metadata, **score})
     write_reports(output, records, scores)
-    print(f"NCTM {__version__} | {len(scores)} observations")
+    print(f"DATM {__version__} | {len(scores)} observations")
     print(f"{'Case':<23} {'Trust':>9} {'Uncertainty':>13} {'Conflict':>10}")
     for i, (record, score) in enumerate(zip(records, scores)):
         name = record.get("case_id") or f"row_{i + 1}"

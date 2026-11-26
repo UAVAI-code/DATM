@@ -1,4 +1,4 @@
-"""Frozen current NCTM rule, starting from pre-extracted image evidence.
+"""Frozen current DATM rule, starting from pre-extracted image evidence.
 
 No image labels, corruption identities, detector outputs, or neural models are
 inputs to this numerical core. CSV identifiers and descriptions are metadata.
@@ -27,13 +27,13 @@ def _harmonic(left, right):
     return 2 / (1 / np.maximum(left, 1e-12) + 1 / np.maximum(right, 1e-12))
 
 
-class NCTMScorer:
+class DATMScorer:
     """Evaluate the released reference calibration and dependence-aware rule."""
 
     def __init__(self, profile):
         self.profile = copy.deepcopy(profile)
         if self.profile.get("schema_version") != 1:
-            raise ValueError("Unsupported NCTM reference-profile schema.")
+            raise ValueError("Unsupported DATM reference-profile schema.")
         for key in ("calibration", "residual", "paired_quality_structure", "conflict", "parameters"):
             if key not in self.profile:
                 raise ValueError(f"Missing reference section: {key}")

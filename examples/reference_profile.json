@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "method_version": "NCTM 0.2.0",
+  "method_version": "DATM 0.2.0",
   "reference_count": 1941,
   "calibration": {
     "quality_lower": 0.20281484723091125,

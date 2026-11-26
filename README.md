@@ -1,6 +1,6 @@
-# Normality Calibrated Trust Measurement (NCTM)
+# Dependence-Aware Trust Measurement (DATM)
 
-This repository provides a **demo** of NCTM for measuring the reliability of UAV images from complementary visual evidence.
+This repository provides a **demo** of DATM for measuring the reliability of UAV images from complementary visual evidence.
 
 The associated manuscript has been submitted to **IEEE Transactions on Instrumentation and Measurement (TIM)**. **The complete code and data will be released after the paper is accepted.**
 
@@ -60,10 +60,10 @@ This demo covers the numerical scoring stage. The complete image evidence extrac
 
 ```text
 demo.py                         Demo entry point and result export
-nctm_core/calibration.py         Reference mappings and paired shortfall
-nctm_core/scorer.py              Trust computation and anomaly bounds
-nctm_core/diagnostics.py         Subjective opinions, Uncertainty, Conflict
-nctm_core/report.py              Offline report generation
+datm_core/calibration.py         Reference mappings and paired shortfall
+datm_core/scorer.py              Trust computation and anomaly bounds
+datm_core/diagnostics.py         Subjective opinions, Uncertainty, Conflict
+datm_core/report.py              Offline report generation
 examples/                       Numerical examples and reference summaries
 tests/test_regression.py         Regression and constraint checks
 ```

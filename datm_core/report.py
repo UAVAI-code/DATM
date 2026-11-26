@@ -20,11 +20,11 @@ def render_svg(records, scores):
     height = 164 + rows * (card_height + gap) + 64
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-        '<title>NCTM core demonstration</title>',
+        '<title>DATM core demonstration</title>',
         '<desc>Computed Trust, Uncertainty, Conflict, effective evidence supports, and constraint factors for each numerical example.</desc>',
         '<rect width="100%" height="100%" fill="#f4f7fa"/>',
         '<g font-family="Arial, Helvetica, sans-serif">',
-        _text(30, 48, "NCTM · Trust measurement core", 30, weight="700"),
+        _text(30, 48, "DATM · Trust measurement core", 30, weight="700"),
         _text(30, 80, "Pre-extracted evidence → Reference calibration → Dependence-aware fusion → Trust state", 17),
         _text(30, 112, "Actual cached observations · Current frozen scoring rule · Continuous diagnostics", 15, "#5b6b7e"),
     ]
@@ -86,7 +86,7 @@ def write_reports(directory, records, scores):
         table.append("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in values) + "</tr>")
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NCTM core demonstration</title>
+<title>DATM core demonstration</title>
 <style>body{{margin:0;background:#f4f7fa;color:#263649;font:15px Arial,sans-serif}}
 main{{max-width:1240px;margin:auto;padding:16px}}svg{{display:block;width:100%;height:auto}}
 .table{{overflow:auto;margin:12px 14px 30px}}table{{border-collapse:collapse;width:100%;background:white}}

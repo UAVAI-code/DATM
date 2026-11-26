@@ -1,6 +1,6 @@
 # Numerical evidence and score definitions
 
-Each row in `evidence.csv` describes one observed image. Numeric evidence columns are read by `NCTMScorer`. Other columns identify the examples.
+Each row in `evidence.csv` describes one observed image. Numeric evidence columns are read by `DATMScorer`. Other columns identify the examples.
 
 ## Input measurements
 

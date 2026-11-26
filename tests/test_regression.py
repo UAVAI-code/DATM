@@ -7,9 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
-from nctm_core import NCTMScorer
-from nctm_core.calibration import fit_normality_profiles, fit_pair_profile, fit_residual_profile
-from nctm_core.diagnostics import fit_conflict_profile, opinion_masses
+from datm_core import DATMScorer
+from datm_core.calibration import fit_normality_profiles, fit_pair_profile, fit_residual_profile
+from datm_core.diagnostics import fit_conflict_profile, opinion_masses
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,7 +23,7 @@ class CoreRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.profile = json.loads((ROOT / "examples/reference_profile.json").read_text())
-        cls.scorer = NCTMScorer(cls.profile)
+        cls.scorer = DATMScorer(cls.profile)
         cls.rows = read_csv("evidence.csv")
 
     def test_saved_current_outputs(self):
@@ -42,7 +42,7 @@ class CoreRegression(unittest.TestCase):
         complete = self.scorer.score_row(record)
         profile = json.loads(json.dumps(self.profile))
         profile["parameters"]["paired_strength"] = 0
-        without_pair = NCTMScorer(profile).score_row(record)
+        without_pair = DATMScorer(profile).score_row(record)
         self.assertGreater(without_pair["trust"] - complete["trust"], .20)
         self.assertAlmostEqual(without_pair["trust"], complete["trust_before_pair"], delta=1e-12)
         for field in ("uncertainty", "conflict"):
