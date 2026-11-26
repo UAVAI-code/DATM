@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "records": 9,
+  "case_selection": {
+    "matched_scene": "One scene under clean, shot noise S3/S5, and lens obstruction S3/S5 conditions.",
+    "natural_observations": "Three manuscript visualization cases: sunny, snow-covered, uneven night lighting.",
+    "paired_constraint": "The controlled observation with the largest absolute paired-factor reduction in the frozen panel."
+  },
+  "contents": "Numerical evidence, reference summary statistics, identifiers, and frozen expected outputs.",
+  "datasets": [
+    {
+      "name": "VisDrone",
+      "source": "https://github.com/VisDrone/VisDrone-Dataset"
+    },
+    {
+      "name": "ATR-UMOD",
+      "source": "https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Fusion_Meets_Diverse_Conditions_A_High-diversity_Benchmark_and_Baseline_for_ICCV_2025_paper.html"
+    }
+  ]
+}

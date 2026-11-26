@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "method_version": "NCTM 0.2.0",
+  "reference_count": 1941,
+  "calibration": {
+    "quality_lower": 0.20281484723091125,
+    "quality_median": 0.5163342356681824,
+    "structure_median": 0.42311979269,
+    "structure_boundary": 0.560992242886,
+    "structure_broad_boundary": 0.8207844360301999
+  },
+  "residual": {
+    "activity_floor": 0.0019115646258503402,
+    "activity_median": 0.02370533333333333,
+    "tail_boundary": 0.06629416537582061,
+    "tail_ceiling": 0.13049788076666033
+  },
+  "paired_quality_structure": {
+    "mean_q_minus_h": -0.0049922227055652505,
+    "p95_shortfall": 0.21514974362503636,
+    "p99_shortfall": 0.3985105259986809,
+    "n_reference": 1941
+  },
+  "conflict": {
+    "n_reference": 1941,
+    "pairs": [
+      {
+        "source_a": 0,
+        "source_b": 1,
+        "mean_difference": -0.14156111501731714,
+        "p95_absolute_deviation": 0.6821618386776328
+      },
+      {
+        "source_a": 0,
+        "source_b": 2,
+        "mean_difference": 0.11142889714787278,
+        "p95_absolute_deviation": 0.7147002718178396
+      },
+      {
+        "source_a": 1,
+        "source_b": 2,
+        "mean_difference": 0.25299001216518985,
+        "p95_absolute_deviation": 0.4799429080976593
+      }
+    ]
+  },
+  "parameters": {
+    "distribution_tail_start": 0.6,
+    "distribution_penalty": 0.2,
+    "local_penalty": 0.8,
+    "optical_penalty": 0.3,
+    "paired_strength": 0.4,
+    "line_strength": 1.0,
+    "line_cap_penalty": 0.45,
+    "sparse_penalty": 0.05,
+    "base_lift": 0.33,
+    "base_support_threshold": 0.78,
+    "base_conflict_threshold": 0.16,
+    "base_diagnostic_threshold": 0.48,
+    "base_gate_softness": 0.05,
+    "quality_exponent": 0.43,
+    "consensus_power": 4.0,
+    "support_margin": 0.19848136823752915,
+    "haar_gate_start": 0.45,
+    "haar_gate_width": 0.2
+  }
+}
