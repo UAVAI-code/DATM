@@ -2,7 +2,7 @@
 
 This repository provides a **demo** of DATM for measuring the reliability of UAV images from complementary visual evidence.
 
-The associated manuscript has been submitted to **IEEE Transactions on Instrumentation and Measurement (TIM)**. **The complete code and data will be released after the paper is accepted.**
+The associated manuscript has been submitted to **IEEE TASE**. **The complete code and data will be released after the paper is accepted.**
 
 ## About this demo
 
